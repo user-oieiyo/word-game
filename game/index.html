@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blendsmith — Forge New Words from Two Old Ones</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark">&#9874;</span>
+      <span class="brand-name">BLENDSMITH</span>
+      <span class="brand-tag">forge new words from two old ones</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="stat-score">0</span></div>
+      <div class="stat"><span class="stat-label">Round</span><span class="stat-value" id="stat-round">1 / 10</span></div>
+      <div class="stat"><span class="stat-label">Streak</span><span class="stat-value" id="stat-streak">0</span></div>
+    </div>
+  </header>
+
+  <main id="screen-play" class="screen" hidden>
+    <section class="ingredients" aria-label="The two parent words">
+      <div class="parent parent-a"><span class="parent-tag">Word one</span><span class="parent-word" id="parent-a">SMOKE</span></div>
+      <div class="operator" aria-hidden="true">+</div>
+      <div class="parent parent-b"><span class="parent-tag">Word two</span><span class="parent-word" id="parent-b">FOG</span></div>
+      <div class="operator" aria-hidden="true">=</div>
+      <div class="blend-hint"><span class="parent-tag" id="blend-cat">Weather</span><span class="blend-length" id="blend-length">4 letters</span></div>
+    </section>
+
+    <section class="answer" aria-label="Your forged word">
+      <div id="slots" class="slots"></div>
+      <p id="message" class="message" role="status">Melt the two words together — forge their blend.</p>
+    </section>
+
+    <section class="rack-wrap" aria-label="Letter rack">
+      <div id="rack" class="rack"></div>
+      <div class="rack-note">Click a tile, or type its letter. Backspace takes a letter back.</div>
+    </section>
+
+    <section class="history" aria-label="Your guesses">
+      <div id="history"></div>
+    </section>
+
+    <section class="actions">
+      <button id="btn-forge" class="btn btn-primary" type="button">Forge it &#10140;</button>
+      <button id="btn-peek" class="btn" type="button">Peek a letter &minus;15</button>
+      <button id="btn-shuffle" class="btn" type="button">Shuffle rack</button>
+      <button id="btn-pass" class="btn" type="button">Give up</button>
+      <button id="btn-help" class="btn" type="button">How to play</button>
+    </section>
+
+    <section id="forged" class="forged" hidden>
+      <h2 id="forged-title">Forged!</h2>
+      <div id="forged-anatomy" class="anatomy"></div>
+      <p id="forged-def" class="forged-def"></p>
+      <p id="forged-points" class="forged-points"></p>
+      <button id="btn-next" class="btn btn-primary" type="button">Next word &#10140;</button>
+    </section>
+  </main>
+
+  <main id="screen-howto" class="screen">
+    <section class="howto">
+      <h1>Forge a brand-new word.</h1>
+      <p class="lede">Every round hands you <strong>two ordinary words</strong>. Melt them together
+      and forge the <strong>blend word</strong> they make — the real English word born from both.</p>
+      <div class="howto-example">
+        <span class="parent parent-a"><span class="parent-word">SMOKE</span></span>
+        <span class="operator">+</span>
+        <span class="parent parent-b"><span class="parent-word">FOG</span></span>
+        <span class="operator">=</span>
+        <span class="blend-demo"><span class="seg seg-a">SM</span><span class="seg seg-b">OG</span></span>
+        <span class="howto-def">hazy, dirty air over a city</span>
+      </div>
+      <ol class="howto-rules">
+        <li><strong>Forge:</strong> click the letter tiles — or just type — to fill the answer slots, then press <strong>Forge it</strong> or Enter.</li>
+        <li><strong>Feedback:</strong> a wrong guess stays on screen, letter by letter — <span class="chip chip-hit">green</span> is the right letter in the right place, <span class="chip chip-present">amber</span> is the right letter in the wrong place, grey is not in the word at all.</li>
+        <li><strong>The twist:</strong> the answer is always a real blend word, and the two parents are your only clue. After each forge you see the recipe — which letters each parent gave up.</li>
+        <li><strong>Stuck?</strong> <strong>Peek a letter</strong> reveals one for &minus;15 points, or <strong>Give up</strong> to see the answer and move on.</li>
+      </ol>
+      <div class="howto-score">
+        <span><strong>+100</strong> per forge</span>
+        <span><strong>+30</strong> fast (under 20 s)</span>
+        <span><strong>+10</strong> per streak round</span>
+        <span><strong>&minus;10</strong> per wrong guess</span>
+      </div>
+      <p class="howto-meta">10 rounds &middot; 63 blend words &middot; no timer, no network — just you and the forge.</p>
+      <button id="btn-start" class="btn btn-primary btn-big" type="button">Start forging &#10140;</button>
+      <p class="howto-controls">Controls: type letters &middot; Backspace removes &middot; Enter forges &middot; mouse or keyboard, your call.</p>
+    </section>
+  </main>
+
+  <main id="screen-end" class="screen" hidden>
+    <section class="end">
+      <p class="end-kicker">The forge cools. Ten words, ten blends.</p>
+      <h1 id="end-rank">Master Blendsmith</h1>
+      <p class="end-score"><span id="end-score">0</span> points</p>
+      <div class="end-stats">
+        <div class="stat"><span class="stat-label">Forged</span><span class="stat-value" id="end-solved">0 / 10</span></div>
+        <div class="stat"><span class="stat-label">Best streak</span><span class="stat-value" id="end-streak">0</span></div>
+        <div class="stat"><span class="stat-label">Wrong guesses</span><span class="stat-value" id="end-wrong">0</span></div>
+        <div class="stat"><span class="stat-label">Peeks</span><span class="stat-value" id="end-peeks">0</span></div>
+      </div>
+      <h2>Your blend book</h2>
+      <ol id="end-list" class="end-list"></ol>
+      <button id="btn-again" class="btn btn-primary btn-big" type="button">Forge again &#10140;</button>
+    </section>
+  </main>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

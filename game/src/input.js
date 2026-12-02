@@ -73,7 +73,7 @@ export function wireInput(getGame, getRandom, onGameOver) {
     for (const letter of answer) placeLetter(round(), letter);
     renderSlots(round());
     renderHistory(round());
-    renderForged(game);
+    renderForged(game());
     setMessage(`The blend was ${answer}. No points this round — the streak resets.`, "bad");
   }
 
